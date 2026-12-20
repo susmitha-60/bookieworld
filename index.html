@@ -1,0 +1,1213 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Books World - Buy, Sell, Exchange & Listen</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#fff8ef;color:#29213c}
+header{background:linear-gradient(120deg,#38205f,#9254ae);color:white;padding:25px;text-align:center}
+header h1{font-size:38px;margin:5px}
+nav{background:#26183f;padding:14px;text-align:center;position:sticky;top:0;z-index:10}
+nav a{color:white;text-decoration:none;margin:8px;font-weight:bold;display:inline-block}
+nav a:hover{color:#ffce70}
+.hero{text-align:center;padding:50px 15px;background:#f0e5ff}
+.hero h2{font-size:32px;color:#56318d}
+button{background:#7041a5;color:white;border:0;padding:10px 15px;border-radius:7px;cursor:pointer;margin:4px}
+button:hover{background:#4c287e}
+section{padding:28px 5%}
+h2{text-align:center;color:#613d91}
+input,select,textarea{padding:11px;margin:6px;border:1px solid #ccc;border-radius:6px;max-width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid #b28bd7}
+.grid,.story-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card,.story-card{background:white;border-radius:12px;padding:16px;text-align:center;box-shadow:0 3px 12px #0002}
+.cover{height:170px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:white;font-size:22px;font-weight:bold;padding:15px;background:linear-gradient(135deg,#65439a,#d17b9b)}
+.cover.green{background:linear-gradient(135deg,#175b48,#9bbd72)}
+.cover.orange{background:linear-gradient(135deg,#a34e28,#edb65c)}
+.cover.blue{background:linear-gradient(135deg,#24518a,#70b9d4)}
+.cover.pink{background:linear-gradient(135deg,#a83270,#ed9dba)}
+.book-image{width:100%;height:170px;object-fit:cover;border-radius:8px}
+.price{font-size:20px;color:#178052;font-weight:bold}
+.panel{background:white;padding:20px;border-radius:12px;margin:15px auto;max-width:760px;box-shadow:0 3px 12px #0001}
+.panel input,.panel select,.panel textarea{width:95%}
+footer{background:#26183f;color:white;text-align:center;padding:25px}
+.story-card h3{color:#7041a5}
+.story-card p{line-height:1.6}
+.story-icon{font-size:50px}
+.story-content{display:none;background:#f4eaff;padding:15px;border-radius:10px;margin-top:12px;line-height:1.8;text-align:left;white-space:pre-line}
+.story-content.show{display:block}
+.filter-box,.audio-box{background:#f0e5ff;padding:18px;border-radius:12px;text-align:center;margin:20px 0}
+.filter-box select,.filter-box input{width:190px}
+.audio-box{max-width:700px;margin:20px auto}
+.audio-box audio{width:100%}
+.qr-area{display:flex;justify-content:center;margin:12px}
+.review-item,.status-step{background:#f4eaff;padding:12px;border-radius:8px;margin:8px 0}
+.wishlist-btn{background:#d94c78}
+.small{font-size:13px;color:#666}
+.badge{display:inline-block;background:#eee4fa;padding:5px 9px;border-radius:20px;font-size:12px;margin:3px}
+.story-buttons{display:flex;flex-wrap:wrap;justify-content:center}
+a{color:#7041a5}
+@media(max-width:600px){
+ nav a{margin:6px;font-size:13px}
+ .hero h2{font-size:25px}
+ header h1{font-size:30px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>📚 BOOKS WORLD</h1>
+<p>Read • Buy • Sell • Exchange • Listen</p>
+<p>Your Favourite Online Book Community</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#books">Books</a>
+<a href="#stories">Stories</a>
+<a href="#audio">Audio</a>
+<a href="#sell">Sell Books</a>
+<a href="#wishlist">Wishlist</a>
+<a href="#reviews">Reviews</a>
+<a href="#tracking">Tracking</a>
+<a href="#account">Login</a>
+</nav>
+
+<div class="hero" id="home">
+<h2>Welcome to Books World! 📖</h2>
+<p>Discover interesting books, share knowledge and exchange books with friends.</p>
+<p>📚 Every Book Has a New Story!</p>
+<button onclick="document.getElementById('books').scrollIntoView({behavior:'smooth'})">Explore Books</button>
+</div>
+
+<!-- BOOK COLLECTION -->
+<section id="books">
+<h2>🌟 Explore Our Books Collection</h2>
+
+<div class="filter-box">
+<h3>🔎 Search and Filter Books</h3>
+<input id="search" placeholder="Search books..." oninput="applyFilters()">
+
+<select id="categoryFilter" onchange="applyFilters()">
+<option value="">All Categories</option>
+<option value="self">Self Development</option>
+<option value="management">Management</option>
+<option value="engineering">Engineering</option>
+<option value="programming">Programming</option>
+<option value="story">Story Books</option>
+<option value="children">Children's Books</option>
+<option value="telugu">Telugu Books</option>
+</select>
+
+<select id="locationFilter" onchange="applyFilters()">
+<option value="">All Locations</option>
+<option value="Kadapa">Kadapa</option>
+<option value="Kurnool">Kurnool</option>
+<option value="Anantapur">Anantapur</option>
+</select>
+
+<select id="conditionFilter" onchange="applyFilters()">
+<option value="">All Conditions</option>
+<option value="New">New</option>
+<option value="Used">Used</option>
+</select>
+</div>
+
+<div class="grid" id="bookList"></div>
+</section>
+
+<!-- 20 STORIES -->
+<section id="stories">
+<h2>📚 20 Amazing Full Stories</h2>
+<p style="text-align:center">Read the complete stories or listen to them as audiobooks.</p>
+
+<div class="audio-box">
+<h3>🎧 Story Audiobook Player</h3>
+<p id="audioStatus">Select a story and click Listen Audiobook.</p>
+<button onclick="pauseStory()">⏸ Pause</button>
+<button onclick="resumeStory()">▶ Resume</button>
+<button onclick="stopStory()">⏹ Stop</button>
+</div>
+
+<div class="story-grid" id="storyGrid"></div>
+</section>
+
+<!-- AUDIO BOOKS -->
+<section id="audio">
+<h2>🎧 Audio Books & Listening Corner</h2>
+<div class="grid">
+<div class="card">
+<h3>One Minute Manager</h3>
+<p>Management and leadership audiobook search.</p>
+<a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=one+minute+manager+audiobook">Listen on YouTube</a>
+</div>
+<div class="card">
+<h3>Positive Attitude</h3>
+<p>Motivational audio and inspiring lessons.</p>
+<a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=positive+attitude+audiobook">Listen on YouTube</a>
+</div>
+<div class="card">
+<h3>Children's Stories</h3>
+<p>Fun stories for young readers.</p>
+<a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=children+stories+audio">Listen on YouTube</a>
+</div>
+<div class="card">
+<h3>Telugu Stories</h3>
+<p>తెలుగు కథలు వినండి.</p>
+<a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Telugu+moral+stories+audio">Listen on YouTube</a>
+</div>
+<div class="card">
+<h3>Moral Stories</h3>
+<p>Listen to interesting moral stories.</p>
+<a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=English+moral+stories+audio">Listen on YouTube</a>
+</div>
+</div>
+
+<div class="panel">
+<h3>📤 Upload Your Audio Book</h3>
+<input type="file" id="audioFile" accept="audio/*">
+<audio id="player" controls></audio>
+<p class="small">This audio preview works on your device. Publishing audio for all users requires server storage.</p>
+</div>
+</section>
+
+<!-- SELL BOOKS -->
+<section id="sell">
+<h2>🤝 Sell or Exchange Your Book</h2>
+<div class="panel">
+<form id="sellForm">
+<input id="bookName" placeholder="Book Name" required>
+<input id="author" placeholder="Author Name">
+
+<select id="type">
+<option value="Sell">Sell</option>
+<option value="Exchange">Exchange</option>
+<option value="Free">Free</option>
+</select>
+
+<input id="cost" type="number" placeholder="Book Cost ₹" min="0">
+<input id="location" placeholder="Location" required>
+<input id="phone" type="tel" placeholder="WhatsApp Contact Number" required>
+<textarea id="description" placeholder="Book Description"></textarea>
+
+<label>Book Cover Image:</label>
+<input type="file" id="bookImage" accept="image/*">
+
+<label>Book Condition:</label>
+<select id="bookCondition">
+<option value="New">New</option>
+<option value="Used">Used</option>
+</select>
+
+<label>Book Category:</label>
+<select id="bookCategory">
+<option value="story">Story Books</option>
+<option value="engineering">Engineering</option>
+<option value="programming">Programming</option>
+<option value="management">Management</option>
+<option value="self">Self Development</option>
+<option value="telugu">Telugu Books</option>
+<option value="children">Children's Books</option>
+</select>
+
+<button type="submit">➕ Add Book</button>
+</form>
+</div>
+
+<h3 style="text-align:center">Recently Added Books</h3>
+<div class="grid" id="newBooks"></div>
+</section>
+
+<!-- WISHLIST -->
+<section id="wishlist">
+<h2>❤️ My Wishlist</h2>
+<div class="grid" id="wishlistList"></div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+<h2>⭐ Book Reviews & Ratings</h2>
+<div class="panel">
+<form id="reviewForm">
+<input id="reviewBook" placeholder="Book Name" required>
+<select id="reviewRating" required>
+<option value="">Select Rating</option>
+<option value="5">⭐⭐⭐⭐⭐ 5 Stars</option>
+<option value="4">⭐⭐⭐⭐ 4 Stars</option>
+<option value="3">⭐⭐⭐ 3 Stars</option>
+<option value="2">⭐⭐ 2 Stars</option>
+<option value="1">⭐ 1 Star</option>
+</select>
+<textarea id="reviewText" placeholder="Write your review..." required></textarea>
+<button type="submit">Submit Review</button>
+</form>
+<h3>Customer Reviews</h3>
+<div id="reviewList"></div>
+</div>
+</section>
+
+<!-- ORDER TRACKING -->
+<section id="tracking">
+<h2>📦 Order Tracking</h2>
+<div class="panel">
+<p>Enter your order ID to see a sample tracking timeline.</p>
+<input id="orderId" placeholder="Enter Order ID">
+<button onclick="trackOrder()">Track Order</button>
+<div id="trackingResult"></div>
+</div>
+</section>
+
+<!-- ACCOUNT -->
+<section id="account">
+<h2>👤 User Registration & Login</h2>
+<div class="panel">
+<h3>Create Account</h3>
+<form id="register">
+<input id="username" placeholder="User Name" required>
+<input id="regphone" type="tel" placeholder="Phone Number" required>
+<input id="email" type="email" placeholder="Email ID" required>
+<input id="password" type="password" placeholder="Password" required>
+<button type="submit">Register</button>
+</form>
+<hr>
+<h3>User Login</h3>
+<form id="login">
+<input id="loginid" placeholder="Phone Number or Email" required>
+<input id="loginpass" type="password" placeholder="Password" required>
+<button type="submit">Login</button>
+</form>
+<p id="status">Not logged in</p>
+<p class="small">Demo login only. Do not use a real password. Production login requires a secure backend.</p>
+</div>
+</section>
+
+<footer>
+<h2>📚 BOOKS WORLD</h2>
+<p>Read More | Share More | Grow More</p>
+<p>Buy • Sell • Exchange • Listen</p>
+<p>Serving book lovers around Kadapa, Kurnool and Anantapur.</p>
+<p>📖 Read a Book, Share a Story!</p>
+</footer>
+
+<script>
+
+/* =================================
+   BOOK COLLECTION
+================================= */
+
+const books=[
+{id:"BW001",name:"How to Treat Him",price:180,location:"Kadapa",category:"self",condition:"Used",description:"Learn about understanding, kindness, trust, emotional support and communication in relationships.",color:""},
+{id:"BW002",name:"How to Treat Her",price:180,location:"Anantapur",category:"self",condition:"Used",description:"Explore healthy relationships, mutual respect, understanding, care and effective communication.",color:""},
+{id:"BW003",name:"The One Minute Manager",price:220,location:"Kadapa",category:"management",condition:"Used",description:"Discover simple management lessons, goal setting, positive feedback and leadership skills.",color:"green"},
+{id:"BW004",name:"Positive Attitude",price:150,location:"Kurnool",category:"self",condition:"Used",description:"Develop confidence, optimism, motivation and a positive approach to everyday challenges.",color:"orange"},
+{id:"BW005",name:"Laziness",price:120,location:"Kadapa",category:"self",condition:"Used",description:"Learn how to overcome procrastination, build good habits and manage your time effectively.",color:"green"},
+{id:"BW006",name:"Children's Story Books",price:100,location:"Anantapur",category:"children",condition:"New",description:"Enjoy colourful stories, funny characters, bedtime adventures and moral lessons.",color:"blue"},
+{id:"BW007",name:"Drawing & Colouring",price:90,location:"Kadapa",category:"children",condition:"New",description:"Creative drawing, sketching, colouring activities and fun exercises for children.",color:"orange"},
+{id:"BW008",name:"Python Programming",price:250,location:"Kurnool",category:"programming",condition:"Used",description:"Learn Python programming, variables, loops, functions, data structures and practical projects.",color:"blue"},
+{id:"BW009",name:"Data Structures",price:300,location:"Kadapa",category:"engineering",condition:"Used",description:"Understand arrays, stacks, queues, linked lists, trees, graphs and algorithms.",color:""},
+{id:"BW010",name:"DBMS",price:280,location:"Anantapur",category:"engineering",condition:"Used",description:"Learn SQL, database design, normalization, keys and database transactions.",color:"green"},
+{id:"BW011",name:"Computer Networks",price:260,location:"Kadapa",category:"engineering",condition:"Used",description:"Explore network protocols, routing, IP addresses and communication systems.",color:"blue"},
+{id:"BW012",name:"AI & Machine Learning",price:350,location:"Kurnool",category:"engineering",condition:"New",description:"Discover artificial intelligence, machine learning algorithms and real-world applications.",color:""},
+{id:"BW013",name:"Atomic Habits",price:250,location:"Kadapa",category:"self",condition:"New",description:"Learn how small daily habits can create big improvements.",color:"green"},
+{id:"BW014",name:"Wings of Fire",price:180,location:"Kurnool",category:"self",condition:"Used",description:"An inspiring autobiography about learning, hard work and achievement.",color:"orange"},
+{id:"BW015",name:"Rich Dad Poor Dad",price:200,location:"Anantapur",category:"self",condition:"Used",description:"Explore basic ideas about money, saving and financial education.",color:""},
+{id:"BW016",name:"The Alchemist",price:150,location:"Kadapa",category:"story",condition:"Used",description:"An adventure about dreams, courage and discovering one's purpose.",color:"orange"},
+{id:"BW017",name:"Panchatantra Stories",price:100,location:"Kurnool",category:"children",condition:"New",description:"Traditional animal stories with interesting moral lessons.",color:"green"},
+{id:"BW018",name:"Harry Potter",price:220,location:"Anantapur",category:"story",condition:"Used",description:"A fantasy adventure about friendship, courage and magic.",color:"blue"},
+{id:"BW019",name:"Telugu Moral Stories",price:120,location:"Kadapa",category:"telugu",condition:"New",description:"తెలుగు నీతి కథలు మరియు మంచి అలవాట్లు నేర్పే కథలు.",color:"orange"},
+{id:"BW020",name:"Telugu Novels Collection",price:150,location:"Kurnool",category:"telugu",condition:"Used",description:"తెలుగు నవలలు, సాహిత్యం మరియు ఆసక్తికరమైన పుస్తకాలు.",color:"green"},
+{id:"BW021",name:"Telugu Children's Stories",price:100,location:"Anantapur",category:"telugu",condition:"New",description:"పిల్లల కోసం సరదా కథలు మరియు నీతి కథలు.",color:"blue"},
+{id:"BW022",name:"Operating Systems",price:280,location:"Kadapa",category:"engineering",condition:"New",description:"Learn processes, CPU scheduling, memory management and operating system concepts.",color:""},
+{id:"BW023",name:"Java Programming",price:260,location:"Kurnool",category:"programming",condition:"Used",description:"Learn Java basics, object-oriented programming, classes and methods.",color:"orange"},
+{id:"BW024",name:"Software Engineering",price:300,location:"Anantapur",category:"engineering",condition:"New",description:"Understand software development, requirements, design, testing and maintenance.",color:"blue"}
+];
+
+const bookList=document.getElementById("bookList");
+
+function renderBooks(){
+    bookList.innerHTML="";
+
+    books.forEach(book=>{
+        const card=document.createElement("div");
+        card.className="card";
+        card.dataset.category=book.category;
+        card.dataset.location=book.location;
+        card.dataset.condition=book.condition;
+
+        const cover=document.createElement("div");
+        cover.className="cover "+book.color;
+        cover.textContent=book.name;
+
+        const title=document.createElement("h3");
+        title.textContent=book.name;
+
+        const description=document.createElement("p");
+        description.textContent=book.description;
+
+        const price=document.createElement("p");
+        price.className="price";
+        price.textContent="₹"+book.price;
+
+        const details=document.createElement("p");
+        details.textContent="📍 "+book.location+" | "+book.condition;
+
+        const id=document.createElement("p");
+        id.className="small";
+        id.textContent="Book ID: "+book.id;
+
+        const qr=document.createElement("div");
+        qr.className="qr-area";
+
+        const qrLabel=document.createElement("p");
+        qrLabel.textContent="📱 Scan Book QR";
+
+        const wish=document.createElement("button");
+        wish.className="wishlist-btn";
+        wish.textContent="❤️ Wishlist";
+        wish.onclick=()=>addToWishlist(book.name);
+
+        const contactButton=document.createElement("button");
+        contactButton.textContent="Contact Seller";
+        contactButton.onclick=()=>contact(book.name);
+
+        card.append(cover,title,description,price,details,id,qrLabel,qr,wish,contactButton);
+        bookList.appendChild(card);
+
+        generateBookQR(qr,book.name,book.id);
+    });
+}
+
+function contact(bookName){
+    alert("You selected: "+bookName+
+    "\nThis sample book does not have a seller phone number yet. Add a real seller listing to contact through WhatsApp.");
+}
+
+function applyFilters(){
+    const search=document.getElementById("search").value.toLowerCase();
+    const category=document.getElementById("categoryFilter").value;
+    const location=document.getElementById("locationFilter").value;
+    const condition=document.getElementById("conditionFilter").value;
+
+    document.querySelectorAll("#bookList .card").forEach(card=>{
+        const text=card.innerText.toLowerCase();
+
+        const matchSearch=text.includes(search);
+        const matchCategory=!category || card.dataset.category===category;
+        const matchLocation=!location || card.dataset.location===location;
+        const matchCondition=!condition || card.dataset.condition===condition;
+
+        card.style.display=
+            matchSearch && matchCategory && matchLocation && matchCondition
+            ?"block":"none";
+    });
+}
+
+/* =================================
+   QR CODE GENERATOR
+================================= */
+
+function generateBookQR(container,name,id){
+    container.innerHTML="";
+
+    if(typeof QRCode==="undefined"){
+        container.textContent="QR code requires internet connection.";
+        return;
+    }
+
+    new QRCode(container,{
+        text:"Books World | Book ID: "+id+" | Book: "+name,
+        width:100,
+        height:100
+    });
+}
+
+/* =================================
+   20 COMPLETE ORIGINAL STORIES
+================================= */
+
+const stories=[
+{
+title:"The Lion and the Mouse",icon:"🦁",category:"Moral Story",lesson:"Even a small friend can be a great help.",
+story:`Once upon a time, a mighty lion was sleeping peacefully under a tree in a forest. A little mouse was playing nearby. Accidentally, the mouse ran over the lion's body and woke him up.
+
+The angry lion caught the mouse with his huge paw. The frightened mouse begged, "Please forgive me. Let me go. One day I may help you!"
+
+The lion laughed because he believed that such a tiny mouse could never help him. However, he decided to release it.
+
+A few days later, the lion was walking through the forest when he became trapped in a hunter's net. He roared loudly for help.
+
+The little mouse heard the roar and immediately rushed to the place. It began chewing the ropes with its sharp teeth. After some time, the net broke and the lion became free.
+
+The lion thanked the mouse and understood that even a small friend can make a big difference.
+
+Moral: Kindness is never wasted.`
+},
+{
+title:"The Tortoise and the Hare",icon:"🐢",category:"Children's Story",lesson:"Slow and steady wins the race.",
+story:`Once there lived a proud hare who always laughed at a slow tortoise. The hare believed that nobody in the forest could run faster than him.
+
+One day, the tortoise challenged the hare to a race. All the animals gathered to watch.
+
+The race began. The hare ran quickly and went far ahead. When he looked back, he could hardly see the tortoise.
+
+Feeling confident, the hare decided to sleep under a tree. Meanwhile, the tortoise continued walking slowly without stopping.
+
+The tortoise passed the sleeping hare and reached the finish line.
+
+When the hare woke up, he ran as fast as he could, but it was too late. The tortoise had already won.
+
+Moral: Consistency and hard work lead to success.`
+},
+{
+title:"The Ant and the Grasshopper",icon:"🐜",category:"Moral Story",lesson:"Always prepare for the future.",
+story:`During summer, a hardworking ant collected food and stored it safely for winter. Every day, it worked from morning until evening.
+
+A grasshopper spent the entire summer singing, dancing and playing. He laughed at the ant for working so hard.
+
+The ant advised him to collect food before winter arrived, but the grasshopper ignored the advice.
+
+Soon winter came. The weather became cold, and food became difficult to find.
+
+The grasshopper became hungry and remembered the ant. He visited the ant's home and requested some food.
+
+The ant shared a little food and reminded him that preparation is important.
+
+The grasshopper thanked the ant and promised to work hard next summer.
+
+Moral: Work today to enjoy a better tomorrow.`
+},
+{
+title:"The Giving Tree",icon:"🌳",category:"Friendship Story",lesson:"Giving and caring make life beautiful.",
+story:`Once there was a beautiful tree in a garden. A little boy loved playing under its branches. He climbed the tree, ate its fruits and enjoyed its shade.
+
+As the boy grew older, he visited the tree less often. One day, he returned and said that he needed money.
+
+The tree offered its fruits so the boy could sell them. Later, the boy returned and needed a house. The tree offered its branches.
+
+Many years passed. The boy became an old man and returned once again.
+
+The tree had very little left, but it still offered a peaceful place to sit and rest.
+
+The old man sat beside the tree and remembered all the wonderful moments they had shared.
+
+Moral: Love and generosity are valuable.`
+},
+{
+title:"The Magic Pencil",icon:"✨",category:"Fantasy Story",lesson:"Use your creativity to spread happiness.",
+story:`One day, a little girl named Riya found a shining pencil near an old tree. It looked different from ordinary pencils.
+
+Riya took the pencil home and drew a beautiful butterfly. To her surprise, the butterfly came alive and flew around her room!
+
+She drew colourful flowers, and they appeared in her garden. She drew birds, and they began singing in the trees.
+
+Riya decided to use the pencil to help her village. She drew a clean pond, beautiful gardens and a playground for children.
+
+The villagers were delighted. They started caring for their surroundings and working together.
+
+Riya understood that magic was most wonderful when it brought happiness to others.
+
+Moral: Creativity can make wonderful things happen.`
+},
+{
+title:"The Kind Elephant",icon:"🐘",category:"Animal Story",lesson:"Help others whenever you can.",
+story:`In a green forest lived a kind elephant named Gajju. He was strong but always gentle and helpful.
+
+One summer, a small pond in the forest became dry. The animals were worried because they could not find enough water.
+
+Gajju remembered a stream near the hills. He guided all the animals towards the stream.
+
+The path was rocky and difficult. Gajju helped the smaller animals cross safely. When they reached the stream, everyone drank fresh water.
+
+The animals thanked Gajju and promised to help one another whenever they could.
+
+From that day, Gajju became known as the kindest elephant in the forest.
+
+Moral: Helping others makes everyone stronger.`
+},
+{
+title:"The Little Star",icon:"⭐",category:"Bedtime Story",lesson:"Never underestimate your value.",
+story:`High above the clouds lived a tiny star. Every night, the other stars shone brightly, but the little star believed its light was too small.
+
+One evening, dark clouds covered most of the sky. A little child was travelling with her family and felt frightened by the darkness.
+
+The tiny star gathered courage and shone as brightly as it could.
+
+The child looked up and saw the little star twinkling. She smiled and felt comforted.
+
+The star realised that even its small light could bring happiness to someone.
+
+From that night onwards, it shone proudly every evening.
+
+Moral: Everyone is special in their own way.`
+},
+{
+title:"The Colourful World",icon:"🎨",category:"Creative Story",lesson:"Teamwork and creativity make the world beautiful.",
+story:`There was once a village where everything looked dull and grey. The houses were old, the streets were dusty and the garden had no flowers.
+
+A little boy named Arun loved drawing. He decided to paint beautiful flowers, birds and rainbows on the village walls.
+
+At first, the villagers were surprised. Soon his friends joined him with colourful paints and brushes.
+
+Together they painted the school, the park and the village garden.
+
+The villagers smiled when they saw their colourful surroundings. They also planted flowers and trees.
+
+The village became a beautiful place where everyone felt happy.
+
+Moral: Creativity brings joy to life.`
+},
+{
+title:"The Thirsty Crow",icon:"🐦",category:"Moral Story",lesson:"Intelligence and patience solve problems.",
+story:`One hot summer day, a thirsty crow flew from place to place searching for water.
+
+After a long search, it found a pot near a house. There was a little water at the bottom, but the crow could not reach it with its beak.
+
+The crow looked around and noticed some small stones.
+
+It picked up the stones one by one and dropped them into the pot.
+
+Slowly, the water level rose. Soon the water reached the top, and the crow could drink it.
+
+The crow happily flew away after satisfying its thirst.
+
+Moral: Intelligence and patience help us solve problems.`
+},
+{
+title:"The Golden Egg",icon:"🥚",category:"Moral Story",lesson:"Greed can destroy good fortune.",
+story:`A farmer owned a special hen that laid one golden egg every day.
+
+The farmer and his wife sold the eggs and became wealthy. However, they became greedy and wanted all the gold at once.
+
+They thought the hen must contain a huge amount of gold inside.
+
+Without thinking carefully, they decided to cut it open. But they found nothing special inside.
+
+They had lost the hen and its golden eggs forever.
+
+The farmer regretted his decision and understood that greed had destroyed his good fortune.
+
+Moral: Be thankful for what you have.`
+},
+{
+title:"The Clever Rabbit",icon:"🐰",category:"Animal Story",lesson:"Wisdom is more powerful than strength.",
+story:`A fierce lion frightened all the animals in a forest. Every day, the animals were afraid of becoming his next meal.
+
+One day, the animals decided to send one animal to the lion each day to avoid unnecessary hunting.
+
+A clever rabbit was chosen one day. The rabbit arrived late and told the lion that another lion had stopped him.
+
+The angry lion demanded to see this rival.
+
+The rabbit took the lion to a deep well and showed him the reflection in the water. The lion believed it was another lion.
+
+Angrily, he jumped into the well and could not escape.
+
+The forest animals were finally safe.
+
+Moral: Intelligence can overcome great difficulties.`
+},
+{
+title:"The Two Friends and the Bear",icon:"🐻",category:"Friendship Story",lesson:"A true friend stays during difficult times.",
+story:`Two friends were walking through a forest when suddenly they saw a large bear approaching.
+
+One friend quickly climbed a nearby tree. The other did not know how to climb, so he lay flat on the ground and held his breath.
+
+The bear came close, smelled him and eventually walked away.
+
+After the danger passed, the friend in the tree came down and asked what the bear had whispered.
+
+The other friend replied, "The bear taught me never to trust a friend who leaves me during danger."
+
+The first friend felt ashamed.
+
+Moral: True friendship is proved during difficult times.`
+},
+{
+title:"The Brave Little Girl",icon:"👧",category:"Adventure Story",lesson:"Courage begins with helping others.",
+story:`A girl named Tara lived in a small village. She was curious, helpful and brave.
+
+One evening, heavy rain caused water to flow through the village streets.
+
+Tara noticed that an elderly neighbour was unable to leave her house safely. She quickly informed the adults and helped guide them to the house.
+
+Together, they safely brought the neighbour to a higher and secure place.
+
+The villagers praised Tara for noticing the danger and asking for help.
+
+Tara understood that bravery does not mean doing everything alone. It also means taking the right action at the right time.
+
+Moral: Courage means doing what is right.`
+},
+{
+title:"The Magic Garden",icon:"🌺",category:"Fantasy Story",lesson:"Small efforts can create beautiful results.",
+story:`A boy named Arjun discovered an empty piece of land behind his house.
+
+He decided to plant a few seeds. Every morning, he watered them and removed weeds.
+
+At first, nothing seemed to happen. Arjun felt disappointed but did not give up.
+
+After many weeks, tiny green leaves appeared. Soon the garden was filled with flowers, butterflies and birds.
+
+His neighbours became interested and started planting trees too.
+
+The empty land became a beautiful community garden where children could learn about nature.
+
+Moral: Patience and care help good things grow.`
+},
+{
+title:"The Lost Puppy",icon:"🐶",category:"Animal Story",lesson:"Care for animals and help those in need.",
+story:`One morning, a schoolboy named Ravi found a small puppy sitting alone near a shop.
+
+The puppy looked hungry and frightened. Ravi gave it some water and asked nearby shopkeepers whether anyone had lost a dog.
+
+He informed his parents and helped them contact a local animal rescue group.
+
+Soon, the puppy's owner arrived. She was very happy to find her missing pet.
+
+The owner thanked Ravi for helping reunite her with her puppy.
+
+Ravi felt proud because he had helped a family and an animal.
+
+Moral: Be kind to animals and people.`
+},
+{
+title:"The Farmer and His Sons",icon:"👨‍🌾",category:"Moral Story",lesson:"Unity is strength.",
+story:`An old farmer had three sons who often argued with each other.
+
+He worried about what would happen after he was gone. One day, he gave them a bundle of sticks and asked each son to break it.
+
+None of them could break the bundle.
+
+Then he separated the sticks and asked them to break each one individually. They did so easily.
+
+The farmer explained that together they were strong, but divided they could be weak.
+
+The sons understood the lesson and promised to support one another.
+
+Moral: Unity gives us strength.`
+},
+{
+title:"The Mountain Adventure",icon:"⛰️",category:"Adventure Story",lesson:"Persistence and teamwork overcome challenges.",
+story:`Two students named Anu and Kiran planned to climb a small mountain with their teacher.
+
+The path was difficult, and Kiran wanted to give up.
+
+Anu encouraged him to take small steps and rest whenever needed. They helped each other cross the rocky path.
+
+Finally, they reached the top and saw a beautiful view of the valley below.
+
+Kiran realised that the journey had taught him more than simply reaching the destination.
+
+Both friends returned home tired but proud.
+
+Moral: Never give up when facing a challenge.`
+},
+{
+title:"The Library of Dreams",icon:"📚",category:"Inspirational Story",lesson:"Reading opens doors to new opportunities.",
+story:`A quiet village had a small library that very few people visited.
+
+A student named Dev loved reading and wanted others to enjoy books too.
+
+He invited his friends to visit the library every Saturday. They read stories, shared ideas and helped arrange the books.
+
+Soon, younger children started coming. The library became a lively place filled with curiosity and learning.
+
+The village elders were delighted and donated more books.
+
+Dev discovered that sharing knowledge can change a whole community.
+
+Moral: Books and knowledge can transform lives.`
+},
+{
+title:"The Power of a Promise",icon:"🤝",category:"Inspirational Story",lesson:"Keep your promises and take responsibility.",
+story:`A boy named Sam promised his teacher that he would water the school plants during the holidays.
+
+At first, he was excited. But after a few days, he became busy playing with friends and forgot his promise.
+
+When he returned to school, some plants had dried. Sam felt sad and apologised to his teacher.
+
+He started caring for the remaining plants and asked his friends to help him.
+
+Together, they planted new seeds and looked after them every day.
+
+Sam learned that a promise is important because others depend on us.
+
+Moral: Responsibility means keeping your promises.`
+},
+{
+title:"The Helpful Squirrel",icon:"🐿️",category:"Animal Story",lesson:"Small acts of kindness matter.",
+story:`A little squirrel named Chikki lived in a large tree. She loved collecting nuts and helping her forest friends.
+
+One windy afternoon, a strong storm shook the trees. A young bird's nest fell onto the ground.
+
+Chikki heard the bird crying and quickly called the other animals.
+
+Together, they gathered soft leaves and small twigs. They helped the bird build a safe new nest on a strong branch.
+
+The bird thanked Chikki and her friends.
+
+Chikki felt happy because everyone had worked together.
+
+Moral: Even small acts of kindness can make a big difference.`
+},
+{
+title:"The Rainbow Bridge",icon:"🌈",category:"Fantasy Story",lesson:"Hope helps us move forward.",
+story:`A little girl named Meera loved watching rainbows after the rain.
+
+One day, she saw a beautiful rainbow above the hills and imagined that it was a bridge leading to a magical land.
+
+She told her grandfather about her dream. He smiled and said that every rainbow reminded people that sunshine could return after rain.
+
+Meera remembered those words whenever she faced a difficult day.
+
+She began helping her classmates and looking for good things in every situation.
+
+Soon, she became known for her cheerful nature.
+
+Moral: Never lose hope after difficult times.`
+}
+];
+
+/* DISPLAY STORIES */
+
+const storyGrid=document.getElementById("storyGrid");
+
+stories.forEach((story,index)=>{
+    const card=document.createElement("div");
+    card.className="story-card";
+
+    const icon=document.createElement("div");
+    icon.className="story-icon";
+    icon.textContent=story.icon;
+
+    const title=document.createElement("h3");
+    title.textContent=story.title;
+
+    const category=document.createElement("p");
+    category.textContent="Category: "+story.category;
+
+    const lesson=document.createElement("p");
+    lesson.textContent="🌟 Lesson: "+story.lesson;
+
+    const buttons=document.createElement("div");
+    buttons.className="story-buttons";
+
+    const readButton=document.createElement("button");
+    readButton.textContent="📖 Read Full Story";
+
+    const listenButton=document.createElement("button");
+    listenButton.textContent="🎧 Listen Audiobook";
+
+    const content=document.createElement("div");
+    content.className="story-content";
+
+    const fullStory=document.createElement("p");
+    fullStory.textContent=story.story;
+
+    const moral=document.createElement("strong");
+    moral.textContent="Moral: "+story.lesson;
+
+    content.append(fullStory,moral);
+
+    readButton.onclick=()=>{
+        content.classList.toggle("show");
+        if(content.classList.contains("show")){
+            content.scrollIntoView({behavior:"smooth",block:"nearest"});
+        }
+    };
+
+    listenButton.onclick=()=>playStory(story);
+
+    buttons.append(readButton,listenButton);
+    card.append(icon,title,category,lesson,buttons,content);
+    storyGrid.appendChild(card);
+});
+
+/* =================================
+   STORY AUDIOBOOK NARRATION
+================================= */
+
+function playStory(story){
+    stopStory();
+
+    if(!("speechSynthesis" in window)){
+        alert("Your browser does not support audiobook narration.");
+        return;
+    }
+
+    const speech=new SpeechSynthesisUtterance(
+        story.title+". "+story.story
+    );
+
+    speech.lang="en-IN";
+    speech.rate=0.9;
+    speech.pitch=1;
+
+    speech.onstart=()=>{
+        document.getElementById("audioStatus").textContent=
+        "🎧 Now Playing: "+story.title;
+    };
+
+    speech.onend=()=>{
+        document.getElementById("audioStatus").textContent=
+        "Audiobook finished: "+story.title;
+    };
+
+    speech.onerror=()=>{
+        document.getElementById("audioStatus").textContent=
+        "Audio could not be played. Try another browser voice.";
+    };
+
+    window.currentStorySpeech=speech;
+    window.speechSynthesis.speak(speech);
+}
+
+function pauseStory(){
+    if(window.speechSynthesis && speechSynthesis.speaking){
+        speechSynthesis.pause();
+        document.getElementById("audioStatus").textContent="⏸ Audiobook paused";
+    }
+}
+
+function resumeStory(){
+    if(window.speechSynthesis && speechSynthesis.paused){
+        speechSynthesis.resume();
+        document.getElementById("audioStatus").textContent="▶ Audiobook resumed";
+    }
+}
+
+function stopStory(){
+    if(window.speechSynthesis){
+        speechSynthesis.cancel();
+        document.getElementById("audioStatus").textContent="⏹ Audiobook stopped";
+    }
+}
+
+/* =================================
+   WISHLIST
+================================= */
+
+let wishlist=JSON.parse(localStorage.getItem("booksWishlist") || "[]");
+
+function saveWishlist(){
+    localStorage.setItem("booksWishlist",JSON.stringify(wishlist));
+}
+
+function addToWishlist(name){
+    if(wishlist.includes(name)){
+        alert("This book is already in your wishlist!");
+        return;
+    }
+
+    wishlist.push(name);
+    saveWishlist();
+    displayWishlist();
+    alert(name+" added to wishlist!");
+}
+
+function removeWishlist(name){
+    wishlist=wishlist.filter(book=>book!==name);
+    saveWishlist();
+    displayWishlist();
+}
+
+function displayWishlist(){
+    const list=document.getElementById("wishlistList");
+    list.innerHTML="";
+
+    if(wishlist.length===0){
+        list.textContent="Your wishlist is empty.";
+        return;
+    }
+
+    wishlist.forEach(name=>{
+        const card=document.createElement("div");
+        card.className="card";
+
+        const title=document.createElement("h3");
+        title.textContent="❤️ "+name;
+
+        const remove=document.createElement("button");
+        remove.textContent="Remove";
+        remove.onclick=()=>removeWishlist(name);
+
+        card.append(title,remove);
+        list.appendChild(card);
+    });
+}
+
+/* =================================
+   BOOK REVIEWS
+================================= */
+
+let reviews=JSON.parse(localStorage.getItem("booksReviews") || "[]");
+
+function displayReviews(){
+    const list=document.getElementById("reviewList");
+    list.innerHTML="";
+
+    if(reviews.length===0){
+        list.textContent="No reviews yet. Be the first to review!";
+        return;
+    }
+
+    reviews.forEach(review=>{
+        const item=document.createElement("div");
+        item.className="review-item";
+
+        const title=document.createElement("h4");
+        title.textContent=review.book;
+
+        const rating=document.createElement("p");
+        rating.textContent="Rating: "+"⭐".repeat(review.rating);
+
+        const comment=document.createElement("p");
+        comment.textContent=review.text;
+
+        item.append(title,rating,comment);
+        list.appendChild(item);
+    });
+}
+
+document.getElementById("reviewForm").addEventListener("submit",function(e){
+    e.preventDefault();
+
+    reviews.push({
+        book:document.getElementById("reviewBook").value,
+        rating:Number(document.getElementById("reviewRating").value),
+        text:document.getElementById("reviewText").value
+    });
+
+    localStorage.setItem("booksReviews",JSON.stringify(reviews));
+    displayReviews();
+    this.reset();
+    alert("Thank you! Your review has been added.");
+});
+
+/* =================================
+   ORDER TRACKING DEMO
+================================= */
+
+function trackOrder(){
+    const id=document.getElementById("orderId").value.trim();
+    const result=document.getElementById("trackingResult");
+
+    if(!id){
+        alert("Please enter an order ID.");
+        return;
+    }
+
+    const heading=document.createElement("h3");
+    heading.textContent="Order ID: "+id;
+
+    result.innerHTML="";
+    result.appendChild(heading);
+
+    const steps=[
+        "✅ Order Placed",
+        "✅ Seller Confirmed",
+        "🚚 Ready for Delivery",
+        "⏳ Waiting for Delivery"
+    ];
+
+    steps.forEach(step=>{
+        const div=document.createElement("div");
+        div.className="status-step";
+        div.textContent=step;
+        result.appendChild(div);
+    });
+
+    const note=document.createElement("p");
+    note.className="small";
+    note.textContent="Demo tracking only. This is not a live delivery update.";
+    result.appendChild(note);
+}
+
+/* =================================
+   WHATSAPP CONTACT
+================================= */
+
+function contactSellerWhatsApp(phone,bookName){
+    const number=String(phone).replace(/\D/g,"");
+
+    if(!number){
+        alert("Seller phone number is not available.");
+        return;
+    }
+
+    if(number.length<10){
+        alert("Please enter a valid WhatsApp number with country code.");
+        return;
+    }
+
+    const message=encodeURIComponent(
+        "Hello, I am interested in your book: "+bookName
+    );
+
+    window.open("https://wa.me/"+number+"?text="+message,"_blank");
+}
+
+/* =================================
+   SELL / EXCHANGE BOOKS
+================================= */
+
+document.getElementById("sellForm").addEventListener("submit",function(e){
+    e.preventDefault();
+
+    const name=document.getElementById("bookName").value.trim();
+    const author=document.getElementById("author").value.trim();
+    const type=document.getElementById("type").value;
+    const cost=document.getElementById("cost").value || "0";
+    const location=document.getElementById("location").value.trim();
+    const phone=document.getElementById("phone").value.trim();
+    const description=document.getElementById("description").value.trim();
+    const condition=document.getElementById("bookCondition").value;
+    const category=document.getElementById("bookCategory").value;
+    const imageFile=document.getElementById("bookImage").files[0];
+
+    if(!/^\+?[0-9\s()-]{10,20}$/.test(phone)){
+        alert("Please enter a valid phone number.");
+        return;
+    }
+
+    const createListing=(imageURL)=>{
+        const bookId="BW"+Date.now().toString().slice(-8);
+
+        const card=document.createElement("div");
+        card.className="card";
+        card.dataset.category=category;
+        card.dataset.location=location;
+        card.dataset.condition=condition;
+
+        if(imageURL){
+            const img=document.createElement("img");
+            img.src=imageURL;
+            img.className="book-image";
+            img.alt=name+" book cover";
+            card.appendChild(img);
+        }else{
+            const cover=document.createElement("div");
+            cover.className="cover";
+            cover.textContent=name;
+            card.appendChild(cover);
+        }
+
+        const title=document.createElement("h3");
+        title.textContent=name;
+
+        const details=document.createElement("p");
+        details.textContent="By "+author+" | "+type+" | ₹"+cost+
+            " | "+location+" | "+condition;
+
+        const desc=document.createElement("p");
+        desc.textContent=description;
+
+        const idText=document.createElement("p");
+        idText.textContent="Book ID: "+bookId;
+
+        const qrLabel=document.createElement("p");
+        qrLabel.textContent="📱 Scan Book QR Code";
+
+        const qr=document.createElement("div");
+        qr.className="qr-area";
+
+        const wish=document.createElement("button");
+        wish.className="wishlist-btn";
+        wish.textContent="❤️ Add to Wishlist";
+        wish.onclick=()=>addToWishlist(name);
+
+        const contactButton=document.createElement("button");
+        contactButton.textContent="WhatsApp Seller";
+        contactButton.onclick=()=>contactSellerWhatsApp(phone,name);
+
+        card.append(title,details,desc,idText,qrLabel,qr,wish,contactButton);
+        document.getElementById("newBooks").appendChild(card);
+
+        generateBookQR(qr,name,bookId);
+
+        this.reset();
+        alert("Book added successfully! Book ID: "+bookId);
+    };
+
+    if(imageFile){
+        if(!imageFile.type.startsWith("image/")){
+            alert("Please select a valid image.");
+            return;
+        }
+
+        const reader=new FileReader();
+        reader.onload=()=>createListing(reader.result);
+        reader.readAsDataURL(imageFile);
+    }else{
+        createListing("");
+    }
+});
+
+/* =================================
+   AUDIO FILE UPLOAD
+================================= */
+
+document.getElementById("audioFile").addEventListener("change",function(){
+    if(this.files[0]){
+        document.getElementById("player").src=
+            URL.createObjectURL(this.files[0]);
+    }
+});
+
+/* =================================
+   REGISTRATION
+================================= */
+
+document.getElementById("register").addEventListener("submit",function(e){
+    e.preventDefault();
+
+    const user={
+        name:document.getElementById("username").value,
+        phone:document.getElementById("regphone").value,
+        email:document.getElementById("email").value,
+        password:document.getElementById("password").value
+    };
+
+    localStorage.setItem("booksUser",JSON.stringify(user));
+    alert("Registration successful!");
+    this.reset();
+});
+
+/* =================================
+   LOGIN
+================================= */
+
+document.getElementById("login").addEventListener("submit",function(e){
+    e.preventDefault();
+
+    const user=JSON.parse(localStorage.getItem("booksUser") || "null");
+    const id=document.getElementById("loginid").value;
+    const pass=document.getElementById("loginpass").value;
+
+    if(user && (id===user.phone || id===user.email) && pass===user.password){
+        document.getElementById("status").textContent="Welcome "+user.name+"!";
+        alert("Login successful!");
+    }else{
+        alert("Invalid login. Please register first.");
+    }
+});
+
+/* =================================
+   INITIALIZE WEBSITE
+================================= */
+
+renderBooks();
+displayWishlist();
+displayReviews();
+
+</script>
+</body>
+</html>
+```
